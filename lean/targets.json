@@ -24,6 +24,30 @@
           "value": "该猜想确定每个正整数首次出现的下标，并指出这些下标按对应数值排列恰为数列 A000522。"
         }
       },
+      "review": {
+        "boundary_cases": "The base hit for m = 1 is k = 1 because T(0) = a(1) = 1. The first recurrence step for a is at n = 2 with quotient index 1. The value a(0) is auxiliary.",
+        "correspondence": {
+          "conclusion": "For every positive m, Lean requires a(T(m − 1)) = m and T(m − 1) ≤ k at every positive k satisfying a(k) = m.",
+          "correspondence": "The recurrence step at j + 2 uses the same floor quotient as NAME. The A000522 sum gives T(0) = 1 and T(r + 1) = (r + 1) T(r) + 1. The two frozen conjuncts therefore give the exact least index requested by the source.",
+          "definitions": "NAME and OFFSET supply the recurrence and positive indexing of A335925. The A000522 link title supplies the factorial sum, which gives the zero-indexed recurrence in the manuscript.",
+          "hypotheses": "The source starts A335925 at 1 and lists first occurrences for positive values. Lean uses natural numbers guarded by 1 ≤ m and 1 ≤ k, and uses a(0) = 1 only as a totalization convention.",
+          "reviewer": "site-review-x9IjMNIbit0PG2_j81GLkdMFxRxKxw4RW0qHzOezuNs",
+          "scope": "The archived entry poses one conjecture in COMMENTS. Its first-occurrence equality is expressed as a conjunction. CROSSREFS lists distinct related sequences, including A335901.",
+          "source_statement": "The sole COMMENTS item of archived OEIS A335925 identifies the sequence of least positive indices for successive positive values with A000522."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines both sequences. The archived NAME, OFFSET and COMMENTS link supply the source definitions. The fixed TrureTuring declaration is the evidence for a later proof.",
+        "domains": "A335925 is used on positive natural indices, A000522 on all natural indices, and the statement considers every positive natural value m.",
+        "evidence": {
+          "audit_sha256": "f2dc371fb7d8904019066d3c1f50ce72e5a2b067f60e599d7bba52a62801bb43",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3063593bb5d949fca0c903bc05e0cbae2b4d467efe0914bf94b1f4bd445ac355"
+        },
+        "nonvacuity": "For each positive value the attainment conjunct provides a positive candidate index, so minimality is tested among genuine hits.",
+        "preparer": "site-publication-20bd263b349df8c12049acb5a4daa83d11482ada",
+        "reviewer": "site-review-x9IjMNIbit0PG2_j81GLkdMFxRxKxw4RW0qHzOezuNs",
+        "source_sha256": "a6999a8e8765ff8de46285719676f146921271c9a6ea5403115877e0a009efb3",
+        "target_digest": "c26832017bc9d005410c77fd6fa50b22c16132d9c7c6e76526d7605574225e59"
+      },
       "source": {
         "authors": [
           "Altug Alkan"
@@ -34,7 +58,7 @@
         "revision": "20bd263b349df8c12049acb5a4daa83d11482ada",
         "sha256": "a6999a8e8765ff8de46285719676f146921271c9a6ea5403115877e0a009efb3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c26832017bc9d005410c77fd6fa50b22c16132d9c7c6e76526d7605574225e59"
     }
   }
