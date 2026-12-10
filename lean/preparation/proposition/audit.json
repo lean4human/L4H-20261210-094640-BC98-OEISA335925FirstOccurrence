@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1 the base clause gives 1. At n = 2 the quotient index is 1, so a(2) = a(1) + 1 = 2.",
+      "clause": "a335925_definition",
+      "conclusion": "The Lean base value at index 1 and recurrence at every index ≥ 2 express the same positive-index sequence as the NAME line.",
+      "definitions": "NAME gives a(1) = 1 and a(n) = a(floor((n − 1)/a(n − 1))) + 1. The Target successor equation substitutes j + 2 for n and uses natural division.",
+      "dependencies": "The definition uses Mathlib natural division and Nat.div_le_self to bound the second recursive call. The decreasing goal is an index inequality.",
+      "hypotheses": "The OEIS starting index is 1. The recurrence equation applies from index 2, and the denominator is positive by the bound on positive-index terms.",
+      "nonvacuity": "The recurrence fixes a value at each positive index because its predecessor and quotient index are earlier indices. The base equation starts the recursion.",
+      "quantifiers": "OEIS gives a recurrence for the positive-index sequence after its base case. Every index n ≥ 2 has the form j + 2 for exactly one natural j.",
+      "scope_and_credit": "The recurrence is Altug Alkan’s A335925 NAME line. The Lean zero-index value is an auxiliary convention recorded separately in the frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound starts at a(1) = 1. The zero case a(0) = 1 serves the Lean definition and the stated positive-index bound concerns n ≥ 1.",
+      "clause": "positive_quotient",
+      "conclusion": "The quotient at a positive-index recurrence step lies between 1 and the predecessor. The resulting term is at least 1 and at most p + 1.",
+      "definitions": "In the Lean recurrence the quotient is natural division. The separate zero case makes a335925 a total function on ℕ used in the source comparison.",
+      "dependencies": "For predecessor p, a positive denominator at most p gives floor division between 1 and p. Applying the induction bound at that quotient gives the successor bound.",
+      "hypotheses": "For a positive predecessor p, its bound 1 ≤ a(p) ≤ p implies 1 ≤ p / a(p) ≤ p. This bound follows inductively from the equations.",
+      "nonvacuity": "The base case satisfies the bound. At each subsequent step the inductive bound on the predecessor puts the quotient within the earlier positive indices.",
+      "quantifiers": "The bound 1 ≤ a(n) ≤ n is asserted for each positive natural index n. Its application to the quotient uses the predecessor n − 1 at each n ≥ 2.",
+      "scope_and_credit": "The manuscript states the bound and the zero-index convention as explanations of the encoding of Alkan’s recurrence. The frozen proposition quantifies positive values and candidate indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The single summand at index zero is 0!/0! = 1. The next two terms are T(1) = 2 and T(2) = 5, agreeing with the beginning of the conjectured list.",
+      "clause": "a000522_definition",
+      "conclusion": "The factorial formula gives T(0) = 1 and T(r + 1) = (r + 1) T(r) + 1, exactly the two equations that define a000522.",
+      "definitions": "The link title in COMMENTS gives T(r) = sum of r!/j! for j from 0 through r. At r + 1 every earlier summand acquires a factor r + 1 and the new summand is 1.",
+      "dependencies": "The archived A000522 link gives the factorial sum. The Lean definition uses natural multiplication and addition and depends on no upstream proof theorem.",
+      "hypotheses": "The factorial formula and the step both use nonnegative indices. The source first-occurrence list begins with the term for value 1, corresponding to T(0).",
+      "nonvacuity": "The equations specify every natural index by recursion. The base value is positive and each step adds 1 to a natural product, so T(r) is always positive.",
+      "quantifiers": "The manuscript uses the base index zero and the step for every nonnegative integer r. The Lean equations range over all natural r.",
+      "scope_and_credit": "A000522 is the comparison sequence linked by Alkan in A335925 COMMENTS. The target represents it by the equivalent recurrence with the same indexing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 1, the comparison index is zero, T(0) = 1, and the positive-index base case gives a(1) = 1.",
+      "clause": "first_occurrence_attainment",
+      "conclusion": "The equality a335925 (a000522 (m − 1)) = m states that the proposed first index actually carries the required value.",
+      "definitions": "A335925 supplies the value at the proposed index. Since A000522 starts at zero and the listed values of A335925 start at 1, the index into A000522 is m − 1.",
+      "dependencies": "Attainment is a statement about the two frozen definitions. It is the first conjunct of the corresponding pinned TrureTuring declaration.",
+      "hypotheses": "The guard 1 ≤ m is the positive-value domain of the source conjecture. T(m − 1) is a valid positive index because both equations for T give positive values.",
+      "nonvacuity": "Every positive m is covered, and the equality requires an actual hit for each such m. The specified index exists by the total recurrence for T.",
+      "quantifiers": "For each natural value m with 1 ≤ m, the first conjunct asserts attainment at the single proposed index T(m − 1).",
+      "scope_and_credit": "The least-index claim in Altug Alkan’s sole COMMENTS item entails attainment. The later TrureTuring theorem establishes that conjunct for all positive values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For m = 1, the lower bound is 1 ≤ k. The zero-index extension is outside the quantifier guard, and equality is allowed at the proposed index.",
+      "clause": "first_occurrence_minimality",
+      "conclusion": "Each qualifying index is at least T(m − 1). Together with the first conjunct this places the first occurrence exactly at the proposed index.",
+      "definitions": "The source words “Least k” translate into the lower bound T(m − 1) ≤ k at every positive index k with a(k) = m.",
+      "dependencies": "The bound uses the two frozen sequence definitions and natural order. Its direction and guards agree with the second conjunct of alkan_a335925.",
+      "hypotheses": "The conditions 1 ≤ k and a335925 k = m select precisely the source indices that qualify. The surrounding guard 1 ≤ m applies to the whole conjunction.",
+      "nonvacuity": "The attainment conjunct supplies a qualifying k for each positive m, so the universal comparison cannot hold merely because the value never occurs.",
+      "quantifiers": "Within each positive m, Lean quantifies over every natural index k, then restricts k to positive indices that carry the value m.",
+      "scope_and_credit": "Minimality is part of the same conjecture in Altug Alkan’s COMMENTS line. The later TrureTuring declaration proves the full conjunction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3063593bb5d949fca0c903bc05e0cbae2b4d467efe0914bf94b1f4bd445ac355",
+  "repository": "lean4human/L4H-20261210-094640-BC98-OEISA335925FirstOccurrence",
+  "reviewer_operation": "site-review-x9IjMNIbit0PG2_j81GLkdMFxRxKxw4RW0qHzOezuNs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived OEIS A335925 NAME defines the recurrence and its initial value, OFFSET starts the sequence at 1, and the sole COMMENTS item conjectures that the ordered list of least indices equals A000522. The attached factorial sum determines the same zero-indexed comparison sequence. The frozen manuscript and Lean target express existence at the specified positive index and minimality among all positive hits for every positive value. AUTHOR credits Altug Alkan, and CROSSREFS lists related sequences. The fixed TrureTuring theorem is credited as the later solution of the same target.",
+  "source_digest": "a6999a8e8765ff8de46285719676f146921271c9a6ea5403115877e0a009efb3",
+  "target_id": "proposition"
+}
