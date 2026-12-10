@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-094640-BC98-OEISA335925FirstOccurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a$ be the positive-index sequence A335925 defined by $a(1)=1$ and\n\n$$a(n)=a\\!\\left(\\left\\lfloor\\frac{n-1}{a(n-1)}\\right\\rfloor\\right)+1\\qquad(n\\ge 2).$$\n\nLet $T$ be A000522, indexed from zero, so that $T(0)=1$ and $T(r+1)=(r+1)T(r)+1$ for every integer $r\\ge 0$. Alkan conjectured that for every positive integer $m$, the least positive index $k$ with $a(k)=m$ is $T(m-1)$. That is, $a(T(m-1))=m$, and every positive $k$ with $a(k)=m$ satisfies $T(m-1)\\le k$.",
+          "title": "Alkan’s first-occurrence conjecture for OEIS A335925",
+          "value": "The conjecture determines the first index at which each positive integer occurs and identifies the entire sequence of these indices with A000522."
+        },
+        "zh": {
+          "statement": "设 $a$ 为从正整数下标开始的数列 A335925，满足 $a(1)=1$ 以及\n\n$$a(n)=a\\!\\left(\\left\\lfloor\\frac{n-1}{a(n-1)}\\right\\rfloor\\right)+1\\qquad(n\\ge 2).$$\n\n设 $T$ 为从下标零开始的数列 A000522，满足 $T(0)=1$，且对每个非负整数 $r$ 有 $T(r+1)=(r+1)T(r)+1$。Alkan 猜想，对每个正整数 $m$，使 $a(k)=m$ 成立的最小正整数下标 $k$ 等于 $T(m-1)$。也就是说，$a(T(m-1))=m$，并且每个满足 $a(k)=m$ 的正整数 $k$ 都有 $T(m-1)\\le k$。",
+          "title": "Alkan 关于 OEIS A335925 首次出现位置的猜想",
+          "value": "该猜想确定每个正整数首次出现的下标，并指出这些下标按对应数值排列恰为数列 A000522。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Altug Alkan"
+        ],
+        "locator": "A335925, sole COMMENTS item (%C), beginning “Least k such that a(k) = n are 1, 2, 5, 16, 65, 326, 1957”. The defining recurrence is in NAME (%N), with first index 1 in OFFSET (%O).",
+        "path": "README.md",
+        "prior_credit": "Altug Alkan posed the conjecture in OEIS A335925. TrureTuring’s alkan_a335925 proves both attainment and minimality for every positive value.",
+        "revision": "20bd263b349df8c12049acb5a4daa83d11482ada",
+        "sha256": "a6999a8e8765ff8de46285719676f146921271c9a6ea5403115877e0a009efb3"
+      },
+      "state": "preparing",
+      "target_digest": "c26832017bc9d005410c77fd6fa50b22c16132d9c7c6e76526d7605574225e59"
+    }
+  }
 }
