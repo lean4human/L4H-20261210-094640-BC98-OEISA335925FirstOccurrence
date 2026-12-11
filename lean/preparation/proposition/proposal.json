@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a$ be the positive-index sequence A335925 defined by $a(1)=1$ and\n\n$$a(n)=a\\!\\left(\\left\\lfloor\\frac{n-1}{a(n-1)}\\right\\rfloor\\right)+1\\qquad(n\\ge 2).$$",
+      "id": "a335925_definition",
+      "lean_fragment": "  | 1 => 1\n  | n + 2 => a335925 ((n + 1) / a335925 (n + 1)) + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The quotient is rounded down. The Lean definition assigns $a(0)=1$ to define a function on all natural numbers. For positive indices, the recurrence gives $1\\le a(n)\\le n$, so each quotient index in the recurrence is positive.",
+      "id": "positive_quotient",
+      "lean_fragment": "def a335925 : ℕ → ℕ\n  | 0 => 1\n  | 1 => 1\n  | n + 2 => a335925 ((n + 1) / a335925 (n + 1)) + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $T$ be A000522, indexed from zero, so that $T(0)=1$ and $T(r+1)=(r+1)T(r)+1$ for every integer $r\\ge 0$.",
+      "id": "a000522_definition",
+      "lean_fragment": "def a000522 : ℕ → ℕ\n  | 0 => 1\n  | r + 1 => (r + 1) * a000522 r + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Alkan conjectured that for every positive integer $m$, the least positive index $k$ with $a(k)=m$ is $T(m-1)$. That is, $a(T(m-1))=m$,",
+      "id": "first_occurrence_attainment",
+      "lean_fragment": "  ∀ m : ℕ, 1 ≤ m →\n    a335925 (a000522 (m - 1)) = m ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and every positive $k$ with $a(k)=m$ satisfies $T(m-1)\\le k$.",
+      "id": "first_occurrence_minimality",
+      "lean_fragment": "∀ k : ℕ, 1 ≤ k → a335925 k = m → a000522 (m - 1) ≤ k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-20bd263b349df8c12049acb5a4daa83d11482ada",
+  "reading": {
+    "en": {
+      "contribution": "The fixed target expresses the conjecture through two explicit recurrences and requires both attainment at the proposed index and minimality among all positive hits.",
+      "credit": "Altug Alkan posed the conjecture in OEIS A335925 on June 30, 2020. TrureTuring’s alkan_a335925 at commit 1161e97e2525bf5f234321685d4420c8c52f30a4 proves both conjuncts.",
+      "motivation": "The conjecture identifies the first occurrence of each positive value in a self-referential sequence with a term of the zero-indexed sequence A000522.",
+      "statement": "Let $a$ be the positive-index sequence A335925 defined by $a(1)=1$ and\n\n$$a(n)=a\\!\\left(\\left\\lfloor\\frac{n-1}{a(n-1)}\\right\\rfloor\\right)+1\\qquad(n\\ge 2).$$\n\nLet $T$ be A000522, indexed from zero, so that $T(0)=1$ and $T(r+1)=(r+1)T(r)+1$ for every integer $r\\ge 0$. Alkan conjectured that for every positive integer $m$, the least positive index $k$ with $a(k)=m$ is $T(m-1)$. That is, $a(T(m-1))=m$, and every positive $k$ with $a(k)=m$ satisfies $T(m-1)\\le k$.",
+      "title": "Alkan’s first-occurrence conjecture for OEIS A335925"
+    },
+    "zh": {
+      "contribution": "固定目标显式定义两个数列，并要求每个正整数值在指定下标取到，且每个取到该值的正下标都至少等于该指定下标。",
+      "credit": "Altug Alkan 于 2020 年 6 月 30 日在 OEIS A335925 提出该猜想。TrureTuring 在固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 的 alkan_a335925 证明两个结论。",
+      "motivation": "该猜想用从下标零起算的 A000522 确定自指递推数列 A335925 中每个正整数值的首次出现位置。",
+      "statement": "设 $a$ 为从正整数下标开始的数列 A335925，满足 $a(1)=1$ 以及\n\n$$a(n)=a\\!\\left(\\left\\lfloor\\frac{n-1}{a(n-1)}\\right\\rfloor\\right)+1\\qquad(n\\ge 2).$$\n\n设 $T$ 为从下标零开始的数列 A000522，满足 $T(0)=1$，且对每个非负整数 $r$ 有 $T(r+1)=(r+1)T(r)+1$。Alkan 猜想，对每个正整数 $m$，使 $a(k)=m$ 成立的最小正整数下标 $k$ 等于 $T(m-1)$。也就是说，$a(T(m-1))=m$，并且每个满足 $a(k)=m$ 的正整数 $k$ 都有 $T(m-1)\\le k$。",
+      "title": "Alkan 关于 OEIS A335925 首次出现位置的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-094640-BC98-OEISA335925FirstOccurrence",
+  "review_scope": {
+    "boundary_cases": "The base hit for m = 1 is k = 1 because T(0) = a(1) = 1. The first recurrence step for a is at n = 2 with quotient index 1. The value a(0) is auxiliary.",
+    "correspondence": {
+      "conclusion": "For every positive m, Lean requires a(T(m − 1)) = m and T(m − 1) ≤ k at every positive k satisfying a(k) = m.",
+      "correspondence": "The recurrence step at j + 2 uses the same floor quotient as NAME. The A000522 sum gives T(0) = 1 and T(r + 1) = (r + 1) T(r) + 1. The two frozen conjuncts therefore give the exact least index requested by the source.",
+      "definitions": "NAME and OFFSET supply the recurrence and positive indexing of A335925. The A000522 link title supplies the factorial sum, which gives the zero-indexed recurrence in the manuscript.",
+      "hypotheses": "The source starts A335925 at 1 and lists first occurrences for positive values. Lean uses natural numbers guarded by 1 ≤ m and 1 ≤ k, and uses a(0) = 1 only as a totalization convention.",
+      "reviewer": "site-review-x9IjMNIbit0PG2_j81GLkdMFxRxKxw4RW0qHzOezuNs",
+      "scope": "The archived entry poses one conjecture in COMMENTS. Its first-occurrence equality is expressed as a conjunction. CROSSREFS lists distinct related sequences, including A335901.",
+      "source_statement": "The sole COMMENTS item of archived OEIS A335925 identifies the sequence of least positive indices for successive positive values with A000522."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines both sequences. The archived NAME, OFFSET and COMMENTS link supply the source definitions. The fixed TrureTuring declaration is the evidence for a later proof.",
+    "domains": "A335925 is used on positive natural indices, A000522 on all natural indices, and the statement considers every positive natural value m.",
+    "nonvacuity": "For each positive value the attainment conjunct provides a positive candidate index, so minimality is tested among genuine hits.",
+    "preparer": "site-publication-20bd263b349df8c12049acb5a4daa83d11482ada",
+    "reviewer": "site-review-x9IjMNIbit0PG2_j81GLkdMFxRxKxw4RW0qHzOezuNs",
+    "source_sha256": "a6999a8e8765ff8de46285719676f146921271c9a6ea5403115877e0a009efb3",
+    "target_digest": "c26832017bc9d005410c77fd6fa50b22c16132d9c7c6e76526d7605574225e59"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Altug Alkan"
+    ],
+    "locator": "A335925, sole COMMENTS item (%C), beginning “Least k such that a(k) = n are 1, 2, 5, 16, 65, 326, 1957”. The defining recurrence is in NAME (%N), with first index 1 in OFFSET (%O).",
+    "path": "README.md",
+    "prior_credit": "Altug Alkan posed the conjecture in OEIS A335925. TrureTuring’s alkan_a335925 proves both attainment and minimality for every positive value.",
+    "revision": "20bd263b349df8c12049acb5a4daa83d11482ada",
+    "sha256": "a6999a8e8765ff8de46285719676f146921271c9a6ea5403115877e0a009efb3"
+  },
+  "source_digest": "a6999a8e8765ff8de46285719676f146921271c9a6ea5403115877e0a009efb3",
+  "sources": {
+    "README.md": {
+      "sha256": "a6999a8e8765ff8de46285719676f146921271c9a6ea5403115877e0a009efb3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- OEIS A335925 with an auxiliary value at index zero. -/\ndef a335925 : ℕ → ℕ\n  | 0 => 1\n  | 1 => 1\n  | n + 2 => a335925 ((n + 1) / a335925 (n + 1)) + 1\ntermination_by n => n\ndecreasing_by\n  · omega\n  · exact lt_of_le_of_lt (Nat.div_le_self _ _) (by omega)\n\n/-- OEIS A000522 with its original indexing from zero. -/\ndef a000522 : ℕ → ℕ\n  | 0 => 1\n  | r + 1 => (r + 1) * a000522 r + 1\n\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 1 ≤ m →\n    a335925 (a000522 (m - 1)) = m ∧\n      ∀ k : ℕ, 1 ≤ k → a335925 k = m → a000522 (m - 1) ≤ k\n",
+    "state": "preparing",
+    "target_digest": "c26832017bc9d005410c77fd6fa50b22c16132d9c7c6e76526d7605574225e59"
+  },
+  "target_id": "proposition"
+}
