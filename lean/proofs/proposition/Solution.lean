@@ -12,8 +12,11 @@ theorem wishpool_solution : wishpool_target_prop := by
     | zero => simp only [a335925, a]
     | succ n =>
         cases n with
-        | zero => simp only [a335925, a]
+        | zero =>
+            change a335925 1 = a 1
+            rw [a335925, a]
         | succ n =>
+            change a335925 (n + 2) = a (n + 2)
             have hprev := ih (n + 1) (by omega)
             have hquot := ih ((n + 1) / a (n + 1))
               (lt_of_le_of_lt (Nat.div_le_self _ _) (by omega))
